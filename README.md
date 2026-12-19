@@ -1,3 +1,5 @@
+<img width="1280" height="640" alt="wildewire_social_preview_bl" src="https://github.com/user-attachments/assets/e0416411-5a14-45e1-8e6f-c26da5836c12" />
+
 # WildeWire
 
 A free, open-source, local-first desktop app and Python CLI for search intent discovery and editorial SEO. Built for independent writers and investigative journalists who want real search signals without paid SaaS subscriptions.
