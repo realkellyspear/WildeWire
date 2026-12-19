@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WildeWire</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img id="brand-header" class="brand-header hidden" alt="WildeWire">
+        <span id="brand-fallback" class="brand-fallback">WildeWire</span>
+      </div>
+      <div class="mode-stack" aria-label="Search Mode Controls">
+        <div class="mode-stack-rows">
+          <button id="mode-live-search" type="button" class="mode-row active" title="Switch to Live Search">
+            <span class="mode-label">Live Search</span>
+            <span class="mode-dot" aria-hidden="true"></span>
+          </button>
+          <button id="mode-live-ai" type="button" class="mode-row" title="Switch to Live Search + AI">
+            <span class="mode-label">Live Search + AI</span>
+            <span class="mode-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button id="ai-settings-trigger" type="button" class="mode-gear-btn" title="Local AI Settings" aria-label="Open Local AI Settings">
+          <svg class="mode-gear" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="search-card">
+      <div class="search-row">
+        <input
+          id="seed-input"
+          class="seed-input"
+          type="text"
+          placeholder="Enter a seed topic (e.g. UGA Vibe Coding, Notion pricing, Obsidian sync)..."
+          autocomplete="off"
+        >
+        <button id="snipe-btn" class="btn-primary" type="button">Snipe</button>
+      </div>
+      <div class="options-row">
+        <div class="checks">
+          <label class="toggle">
+            <input id="fast-mode" type="checkbox">
+            <span>Fast scan (skip a-z expansion)</span>
+          </label>
+          <label class="toggle">
+            <input id="no-llm" type="checkbox">
+            <span>Skip local AI sorting</span>
+          </label>
+        </div>
+        <button id="help-btn" class="btn-secondary btn-compact" type="button">Help</button>
+      </div>
+      <div id="progress-strip" class="progress-strip">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="progress-text">Ready to search.</span>
+      </div>
+    </section>
+
+    <section id="toolbar" class="toolbar hidden">
+      <div id="telemetry-row" class="telemetry-row"></div>
+      <div class="export-controls">
+        <select id="export-format" class="format-select" aria-label="Export format">
+          <option value="html" selected>Styled HTML (.html)</option>
+          <option value="md">Markdown (.md)</option>
+          <option value="csv">CSV (.csv)</option>
+        </select>
+        <button id="export-btn" class="btn-primary" type="button" style="padding:9px 18px;font-size:0.88rem;">Export</button>
+        <button id="copy-md-btn" class="btn-secondary" type="button">Copy Markdown</button>
+      </div>
+    </section>
+
+    <section id="empty-hero" class="empty-hero">
+      <h2>Find what people are actually searching for</h2>
+      <p>
+        Type any topic above and click Snipe to pull live search questions, trends, and discussions
+        from Google, YouTube, Bing, Wikipedia, and Hacker News.
+      </p>
+    </section>
+
+    <main id="results-container" class="results-container hidden"></main>
+  </div>
+
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="help-modal-card">
+      <div class="help-modal-header">
+        <h2 id="help-modal-title">How to Read Results &amp; Pick SEO Tags</h2>
+        <button id="help-close-btn" class="btn-secondary btn-compact" type="button">Close</button>
+      </div>
+      <div class="help-modal-body">
+        <dl class="help-dl">
+          <dt>#</dt>
+          <dd>Rank position overall (1 is top based on topic match and signal strength).</dd>
+          <dt>Score</dt>
+          <dd>Source relevance value when provided by the engine; <code>-</code> when a source like Bing does not return one.</dd>
+          <dt>Engines</dt>
+          <dd>How many separate search sources returned this exact phrase.</dd>
+          <dt>Hits</dt>
+          <dd>How many times the phrase was observed across all expansion probes during the scan.</dd>
+        </dl>
+        <div class="help-tips">
+          <h3>Picking SEO Tags &amp; Angles</h3>
+          <ul>
+            <li><strong>Start at the top (<code>#</code>):</strong> Your strongest on-topic headlines and primary keywords appear first.</li>
+            <li><strong>Sort by <code>Hits</code>:</strong> Phrases with high hit counts show up repeatedly across modifiers, signaling steady user wording.</li>
+            <li><strong>Watch <code>Engines</code>:</strong> Phrases confirmed by 2+ engines show broader cross-platform demand rather than one-site noise.</li>
+            <li><strong>Peek at <code>Less Relevant Results</code>:</strong> Open the bottom drawer for unexpected adjacent subtopics or niche long-tail ideas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ai-settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
+    <div class="help-modal-card">
+      <div class="help-modal-header">
+        <h2 id="ai-settings-title">Local AI Settings</h2>
+        <button id="ai-close-btn" class="btn-secondary btn-compact" type="button">Close</button>
+      </div>
+      <div class="help-modal-body">
+        <p class="ai-settings-desc">
+          Connect any local OpenAI-compatible AI server to group search hits by writer intent and score article angles.
+        </p>
+        <label class="field-label" for="ai-url-input">Local AI Endpoint URL</label>
+        <input
+          id="ai-url-input"
+          class="seed-input ai-url-input"
+          type="url"
+          value="http://127.0.0.1:5555/v1"
+          placeholder="http://127.0.0.1:5555/v1"
+          autocomplete="off"
+        >
+        <div class="preset-row" aria-label="Local AI Endpoint Presets">
+          <button type="button" class="preset-pill" data-url="http://127.0.0.1:5555/v1">GHoSt (5555)</button>
+          <button type="button" class="preset-pill" data-url="http://127.0.0.1:8080/v1">llama.cpp (8080)</button>
+          <button type="button" class="preset-pill" data-url="http://127.0.0.1:1234/v1">LM Studio (1234)</button>
+          <button type="button" class="preset-pill" data-url="http://127.0.0.1:11434/v1">Ollama (11434)</button>
+          <button type="button" class="preset-pill" data-url="http://127.0.0.1:5001/v1">KoboldCPP (5001)</button>
+        </div>
+        <div id="ai-test-status" class="ai-test-status hidden"></div>
+        <div class="modal-actions">
+          <button id="ai-clear-btn" class="btn-secondary btn-danger-subtle" type="button">Disable AI / Clear</button>
+          <div class="modal-actions-right">
+            <button id="ai-test-btn" class="btn-secondary" type="button">Test Connection</button>
+            <button id="ai-save-btn" class="btn-primary" type="button" style="padding:9px 20px;font-size:0.88rem;">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ctx-menu" class="context-menu hidden" role="menu" aria-label="Text Context Menu">
+    <button type="button" class="context-menu-item" data-ctx-action="cut">Cut</button>
+    <button type="button" class="context-menu-item" data-ctx-action="copy">Copy</button>
+    <button type="button" class="context-menu-item" data-ctx-action="paste">Paste</button>
+    <div class="context-menu-sep" aria-hidden="true"></div>
+    <button type="button" class="context-menu-item" data-ctx-action="select-all">Select All</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
