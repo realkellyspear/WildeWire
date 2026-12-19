@@ -32,7 +32,7 @@ Once the results land in the sortable table, you can click any column header to 
 
 Here is the fun part. WildeWire works 100% on its own in **Live Search** mode with zero AI required. If you do NOT run local AI models, you never have to touch a single setting.
 
-If you DO run local models on your own rig (hi, that's me), you can flip the switch in the top right corner to **Live Search + AI** and click the little gear icon to point WildeWire at any local OpenAI-compatible server. It defaults to GHoSt Terminal at `http://127.0.0.1:5555/v1`, and works right out of the box with llama.cpp (`127.0.0.1:8080/v1`), LM Studio (`127.0.0.1:1234/v1`), Ollama (`127.0.0.1:11434/v1`), or KoboldCPP (`127.0.0.1:5001/v1`). And if you forget to turn your model server on, WildeWire won't crash on you. It just shrugs and falls back to pure live search signals automatically.
+If you DO run local models on your own rig like I do, you can flip the switch in the top right corner to **Live Search + AI** and click the little gear icon to point WildeWire at any local OpenAI-compatible server. It defaults to GHoSt Terminal at `http://127.0.0.1:5555/v1`, and works right out of the box with llama.cpp (`127.0.0.1:8080/v1`), LM Studio (`127.0.0.1:1234/v1`), Ollama (`127.0.0.1:11434/v1`), or KoboldCPP (`127.0.0.1:5001/v1`). And if you forget to turn your model server on, WildeWire won't crash on you. It just shrugs and falls back to pure live search signals automatically.
 
 ## Getting Started
 
