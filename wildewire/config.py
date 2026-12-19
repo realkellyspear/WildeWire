@@ -15,9 +15,9 @@ class WildeWireSettings(BaseSettings):
 
     db_path: Path = Path("radar.db")
     wikimedia_user_agent: str | None = (
-        "WildeWire/0.1 (https://github.com/realkellyspear/WildeWire)"
+        "WildeWire/1.0.0 (https://github.com/realkellyspear/WildeWire)"
     )
-    default_user_agent: str = "WildeWire/0.1.0 (+local-editorial-research)"
+    default_user_agent: str = "WildeWire/1.0.0 (+local-editorial-research)"
 
     dedup_threshold: float = Field(default=90.0, ge=80.0, le=100.0)
     dedup_candidate_limit: int = Field(default=80, ge=10, le=500)

@@ -6,8 +6,10 @@ __pycache__/
 *.db
 *.db-wal
 *.db-shm
+wildewire_config.json
 dist/
 build/
+*.spec
 *.egg-info/
 .coverage
 htmlcov/
